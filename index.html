@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Applied AI · Farzad Vaziri</title>
+<meta name="description" content="Four live projects on applied AI: how much work AI could reach in low- and middle-income countries, which model should triage mental-health messages, whether tricks to get cited by AI search work, and whether an AI assistant can stick to official guidance.">
+<meta name="color-scheme" content="light dark">
+<style>@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/cormorant-garamond-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:500;font-display:swap;src:url(assets/fonts/cormorant-garamond-latin-500-italic.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/cormorant-garamond-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/cormorant-garamond-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Figtree';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/figtree-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Figtree';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/figtree-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Figtree';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/figtree-latin-600-normal.woff2) format('woff2')}
+:root{--bg:#fbfaf8;--ink:#1c1b19;--muted:#6f6a62;--rule:#d9d4cc;--wall:#fff;--acc:#7a3b2e;--soft:#f1ede6}
+@media (prefers-color-scheme:dark){:root{--bg:#141312;--ink:#ece8e1;--muted:#a7a097;--rule:#3a3631;--wall:#1c1b19;--acc:#e0a28f;--soft:#211f1c}img{filter:brightness(.92)}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.02rem/1.65 'Figtree',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{max-width:100%;height:auto;display:block}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--wall);padding:6px 10px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 36px}
+.sc,.cat,.lbl dt,.sm,.top,figcaption span,.idx span{font-variant:all-small-caps;letter-spacing:.12em;font-weight:500}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;margin:0;line-height:1.08}
+.top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding:14px 0;color:var(--muted);font-size:.95rem}
+.hero{padding:72px 0 48px;display:grid;grid-template-columns:1.5fr 1fr;gap:56px;border-bottom:1px solid var(--rule)}
+h1{font-size:clamp(3.2rem,8vw,6.4rem);font-weight:500;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--acc)}
+.lede{font-size:1.18rem;max-width:34em;margin:22px 0 0}
+.wake{color:var(--muted);font-size:.92rem;margin:14px 0 0}
+.idx{list-style:none;margin:0;padding:0;align-self:end;border-top:1px solid var(--ink)}
+.idx li a{display:flex;gap:14px;padding:10px 0;border-bottom:1px solid var(--rule);text-decoration:none;font-family:'Cormorant Garamond',serif;font-size:1.3rem}
+.idx li a:hover{color:var(--acc)}
+.idx span{font-family:'Figtree',sans-serif;font-size:.85rem;color:var(--acc);min-width:2.4em;padding-top:4px}
+.sec{padding:64px 0 10px}
+.sec>h2{font-size:clamp(2rem,4vw,2.8rem);font-weight:500;margin-bottom:6px}
+.sec>p.sub{color:var(--muted);margin:0 0 34px;max-width:46em}
+.plate{display:block;background:var(--wall);border:1px solid var(--rule);padding:14px;box-shadow:0 1px 0 var(--rule)}
+.plate img{width:100%}
+.cat{color:var(--acc);font-size:.95rem;margin:0 0 6px}
+.live{color:#2d7a4b}@media (prefers-color-scheme:dark){.live{color:#79c897}}
+.lbl{margin:16px 0 0;border-top:1px solid var(--rule)}
+.lbl dt{color:var(--muted);font-size:.85rem;margin-top:12px}
+.lbl dd{margin:2px 0 0;font-size:.96rem}
+.btn{display:inline-block;border:1px solid var(--ink);padding:9px 18px;text-decoration:none;font-weight:500;margin-right:18px}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.go{margin:20px 0 0}.go a:not(.btn){text-underline-offset:4px;color:var(--muted)}
+/* flagship */
+.flag{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:start}
+.flag h3{font-size:clamp(2.2rem,4vw,3.2rem);font-weight:500}
+.flag h3 a,.work h3 a{text-decoration:none}.flag h3 a:hover,.work h3 a:hover{color:var(--acc)}
+.flag .q{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.35rem;margin:10px 0 14px;color:var(--acc)}
+.flag ul{margin:14px 0 0;padding-left:1.1em}.flag li{margin-bottom:6px}
+/* works */
+.works{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.works:has(.work:nth-child(4)){grid-template-columns:repeat(2,1fr)}
+.work h3{font-size:1.9rem;font-weight:500}
+.work .wall{padding-top:18px}
+.blurb{margin:8px 0 0}
+/* notes */
+.note{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;padding:30px 0;border-top:1px solid var(--rule)}
+.note figure{margin:0;background:var(--wall);border:1px solid var(--rule);padding:12px}
+figcaption{font-size:.88rem;color:var(--muted);margin-top:10px}
+figcaption span{color:var(--acc);margin-right:6px}
+.note h3{font-size:1.8rem;font-weight:500}
+.sm{color:var(--muted);font-size:.85rem;margin:14px 0 2px}
+.note p{margin:0}
+footer{margin-top:56px;border-top:1px solid var(--ink);padding:24px 0 60px;display:grid;grid-template-columns:1fr 2fr;gap:36px;font-size:.9rem;color:var(--muted)}
+footer b{color:var(--ink);font-weight:600}
+footer p{margin:0 0 8px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@media (max-width:980px){.hero,.flag,.note{grid-template-columns:1fr;gap:28px}.works,.works:has(.work:nth-child(4)){grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.wrap{padding:0 18px}.hero{padding:44px 0 34px}.works,.works:has(.work:nth-child(4)){grid-template-columns:1fr}.top span:nth-child(2){display:none}footer{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<div class="top"><span>Collection · Applied AI</span><span>Four live projects · public data</span><span>Farzad Vaziri</span></div>
+<main id="main">
+<header class="hero">
+  <div>
+    <p class="sc" style="color:var(--acc);margin:0 0 16px">A collection of evaluations</p>
+    <h1>Applied <em>AI</em></h1>
+    <p class="lede">For policy teams, product and service leaders, and anyone deciding whether to trust an AI system with real work. These projects test AI the way a careful buyer would: how much work it could reach in countries where most jobs are informal, which model is safe enough to triage messages to a support service, whether the tricks sold for AI search actually work, and whether an assistant can stay within official guidance and know when to hand over to a person.</p>
+    <p class="wake">Live apps may take up to 30 seconds to wake on first visit.</p>
+  </div>
+  <ol class="idx"><li><a href="#exposure"><span>I</span>AI Exposure in the Informal Economy</a></li><li><a href="#triage"><span>II</span>Crisis Text Triage</a></li><li><a href="#geo"><span>III</span>GEO Tactics Lab (pilot)</a></li><li><a href="#bench"><span>IV</span>Gov Answer Bench</a></li></ol>
+</header>
+
+<section class="sec" id="flagship" aria-labelledby="f-h">
+  <h2 id="f-h">Flagship</h2>
+  <p class="sub">The project to start with.</p>
+  <article class="flag" id="exposure">
+    <a class="plate" href="https://ai-exposure-informal-economy.streamlit.app"><img src="assets/previews/aie-card.jpg" width="1000" height="625" alt="Ranking of countries by the share of employment in highly exposed occupations, adjusted and unadjusted, with uncertainty bands"></a>
+    <div>
+      <p class="cat">No. I · <span class="live">● Live app</span></p>
+      <h3><a href="https://ai-exposure-informal-economy.streamlit.app">AI Exposure in the Informal Economy</a></h3>
+      <p class="q">How much work could generative AI reach in low- and middle-income countries, once informal jobs are allowed for?</p>
+      <p>Most estimates of AI exposure come from rich countries, where nearly all work is formal and office-based. This dashboard asks what happens to those estimates in 30 low- and middle-income countries, where much of the workforce is informal and far from the tasks AI tools reach.</p><p>It combines three published exposure indices with ILO employment by occupation, adds an informality adjustment with honest uncertainty bands, flags whether each country's estimate is reliable enough to put in front of a minister, and turns the result into a fiscal early-warning view of labour-tax revenue at risk to 2030.</p>
+      <dl class="lbl">
+      <dt>Question</dt><dd>How much work could generative AI reach in low- and middle-income countries, once informal jobs are allowed for?</dd>
+      <dt>Method</dt><dd>Three exposure indices (ILO 2025 generative-AI index, AIOE, Eloundou et al.) mapped to ISCO-08 occupations and weighted by ILOSTAT employment; an informality adjustment with a sensitivity band; data-quality flags; a four-scenario Monte Carlo of labour-tax revenue at risk.</dd>
+      <dt>Data</dt><dd>ILO generative-AI exposure index (CC BY 4.0); ILOSTAT, World Bank WDI and OECD revenue statistics (CC BY 4.0); IMF Fiscal Monitor and AI Preparedness Index; AIOE and Eloundou et al. indices (cited). Public data.</dd>
+      <dt>What it shows</dt><dd>Nigeria's headline exposure falls from 20.3% to 11.2% of jobs once informal work is allowed for; the median across 29 low- and middle-income countries falls from 17.8% to 13.2%.</dd>
+    </dl>
+      <ul><li>30 countries plus the UK and US as benchmarks; 15 green, 14 amber and 3 red on the reliability flag at default settings.</li><li>Exposure correlates 0.68 with the IMF AI Preparedness Index after the adjustment.</li></ul>
+      <p class="go"><a class="btn" href="https://ai-exposure-informal-economy.streamlit.app">Open the dashboard</a><a href="#n-exposure">Catalogue note</a></p>
+    </div>
+  </article>
+</section>
+
+<section class="sec" id="works" aria-labelledby="w-h">
+  <h2 id="w-h">Evaluations</h2>
+  <p class="sub">Three tests of AI systems against the jobs they are asked to do: triage, search visibility and answering from official guidance.</p>
+  <div class="works">
+  <article class="work" id="triage">
+    <a class="plate" href="https://crisis-text-triage.streamlit.app"><img src="assets/previews/ctt-card.jpg" width="1000" height="625" alt="Scoreboard: macro F1 against processing time per 1,000 messages for each model"></a>
+    <div class="wall">
+      <p class="cat">No. II · <span class="live">● Live app</span></p>
+      <h3><a href="https://crisis-text-triage.streamlit.app">Crisis Text Triage</a></h3>
+      <p class="blurb">Which model should triage messages to a mental-health support service? Compare a simple text model, a fine-tuned transformer and an LLM on real posts, set the alert threshold by the cost of each kind of mistake, and see which one I'd deploy.</p>
+      <dl class="lbl">
+      <dt>Question</dt><dd>Which model should triage messages to a mental-health support service?</dd>
+      <dt>Method</dt><dd>TF-IDF with logistic regression, a fine-tuned MiniLM transformer and a zero-shot small LLM, compared on accuracy, missed escalations, cost, calibration, drift, fairness and 58 invented safety tests; a cost-based alert threshold and a send-to-a-human band.</dd>
+      <dt>Data</dt><dd>Reddit Mental Health Dataset (public domain). No post text is shown anywhere; 'high risk' is a stand-in label, stated on the page.</dd>
+      <dt>What it shows</dt><dd>On 6,703 test posts the simple TF-IDF model matches the fine-tuned transformer (0.769 against 0.768 accuracy) at a fraction of the cost; the small LLM reaches 0.542 at best.</dd>
+    </dl>
+      <p class="go"><a class="btn" href="https://crisis-text-triage.streamlit.app">Open the dashboard</a><a href="#n-triage">Catalogue note</a></p>
+    </div>
+  </article>
+  <article class="work" id="geo">
+    <a class="plate" href="https://geo-tactics-lab.streamlit.app"><img src="assets/previews/geo-card.jpg" width="1000" height="625" alt="Effect of each content tactic on citation share relative to a placebo rewrite, with intervals"></a>
+    <div class="wall">
+      <p class="cat">No. III · <span class="live">● Live app</span></p>
+      <h3><a href="https://geo-tactics-lab.streamlit.app">GEO Tactics Lab (pilot)</a></h3>
+      <p class="blurb">Do the popular tricks for getting cited by AI search actually work? See six content tactics tested against a placebo rewrite on an AI engine, where each one helps or backfires, and which gains come from inventing facts. (Pilot.)</p>
+      <dl class="lbl">
+      <dt>Question</dt><dd>Do the popular tricks for getting cited by AI search actually work?</dd>
+      <dt>Method</dt><dd>Six rewrite tactics (statistics, quotes, citations, fluency, authority, keyword stuffing) against a placebo rewrite on an open-model answer engine; paired-bootstrap effects with Holm correction; an integrity check for invented facts.</dd>
+      <dt>Data</dt><dd>GEO-bench queries and sources (treated as CC BY-NC-SA 4.0, non-commercial); open models (Phi-3.5-mini, Qwen2.5) run offline. No source text or model answers shown.</dd>
+      <dt>What it shows</dt><dd>In the pilot (one engine, 91 queries), no tactic beats the placebo rewrite once the six comparisons are corrected for.</dd>
+    </dl>
+      <p class="go"><a class="btn" href="https://geo-tactics-lab.streamlit.app">Open the dashboard</a><a href="#n-geo">Catalogue note</a></p>
+    </div>
+  </article>
+  <article class="work" id="bench">
+    <a class="plate" href="https://gov-answer-bench.streamlit.app"><img src="assets/previews/gab-card.jpg" width="1000" height="625" alt="Accuracy against estimated cost per 1,000 questions for three versions of the assistant"></a>
+    <div class="wall">
+      <p class="cat">No. IV · <span class="live">● Live app</span></p>
+      <h3><a href="https://gov-answer-bench.streamlit.app">Gov Answer Bench</a></h3>
+      <p class="blurb">Can an AI assistant answer workplace questions only from official guidance, cite its sources and know when to hand off? Browse its answers and failures, and see how accurate, fast and cheap each version is, with judge scores checked against an independent reviewer.</p>
+      <dl class="lbl">
+      <dt>Question</dt><dd>Can an AI assistant be trusted to answer only from official guidance?</dd>
+      <dt>Method</dt><dd>Retrieval-augmented answers in three versions (vector search; hybrid keyword and vector; hybrid with a re-ranker); 211 test questions including out-of-scope and adversarial ones; an AI judge checked against an independent AI reviewer; prediction-powered inference for corrected accuracy.</dd>
+      <dt>Data</dt><dd>About 255 GOV.UK employment guidance pages (Open Government Licence v3.0); open models (Qwen2.5) run offline; stored answers, no live model.</dd>
+      <dt>What it shows</dt><dd>The most careful version hands off 91% of the questions it should, against about 70% for plain vector search, but answers fewer questions correctly.</dd>
+    </dl>
+      <p class="go"><a class="btn" href="https://gov-answer-bench.streamlit.app">Open the dashboard</a><a href="#n-bench">Catalogue note</a></p>
+    </div>
+  </article>
+  </div>
+</section>
+
+<section class="sec" id="notes" aria-labelledby="n-h">
+  <h2 id="n-h">Catalogue notes</h2>
+  <p class="sub">One result chart and the limits to keep in mind for each project. Each app's own method page has the full detail.</p>
+  
+  <article class="note" id="n-exposure">
+    <figure><img src="assets/previews/aie-fig.jpg" width="1039" height="580" alt="Revenue at risk to 2030 under four scenarios, with Monte Carlo bands"><figcaption><span>No. I</span> Labour-tax revenue at risk to 2030 under four scenarios (median and range of 4,000 simulations).</figcaption></figure>
+    <div>
+      <h3>AI Exposure in the Informal Economy</h3>
+      <p class="sm">Read with care</p><p>Exposure is potential, not a forecast of job loss; informality is handled with one adjustable assumption, and seven countries lack fiscal data (shown as no data, never zero).</p>
+      <p class="go"><a class="btn" href="https://ai-exposure-informal-economy.streamlit.app">Open the dashboard</a></p>
+    </div>
+  </article>
+  <article class="note" id="n-triage">
+    <figure><img src="assets/previews/ctt-fig.jpg" width="920" height="570" alt="Share of high-risk messages caught against alerts per day for each model"><figcaption><span>No. II</span> Alert threshold: catching more high-risk messages costs more false alarms; the curve shows the trade-off for each model.</figcaption></figure>
+    <div>
+      <h3>Crisis Text Triage</h3>
+      <p class="sm">Read with care</p><p>Reddit posts are not support-service messages, and the label is a stand-in. If you need support now, text SHOUT to 85258.</p>
+      <p class="go"><a class="btn" href="https://crisis-text-triage.streamlit.app">Open the dashboard</a></p>
+    </div>
+  </article>
+  <article class="note" id="n-geo">
+    <figure><img src="assets/previews/geo-fig.jpg" width="1000" height="650" alt="Gain in citation share against the share of rewrites that add facts the original lacked"><figcaption><span>No. III</span> The integrity cost: gains on the left are won honestly, gains on the right by adding facts the source didn't have.</figcaption></figure>
+    <div>
+      <h3>GEO Tactics Lab (pilot)</h3>
+      <p class="sm">Read with care</p><p>A pilot: one engine and 91 of the planned 200 queries; the finished study needs a second engine.</p>
+      <p class="go"><a class="btn" href="https://geo-tactics-lab.streamlit.app">Open the dashboard</a></p>
+    </div>
+  </article>
+  <article class="note" id="n-bench">
+    <figure><img src="assets/previews/gab-fig.jpg" width="1375" height="682" alt="Two stored answers: one citing GOV.UK guidance, one handing a question to a person"><figcaption><span>No. IV</span> A cited answer from GOV.UK guidance, and a hand-off when no approved page matches.</figcaption></figure>
+    <div>
+      <h3>Gov Answer Bench</h3>
+      <p class="sm">Read with care</p><p>Stored answers from a small open model; hand-off thresholds were set after seeing test scores. Not legal advice. Also shown in the Analytics and Decisions collection.</p>
+      <p class="go"><a class="btn" href="https://gov-answer-bench.streamlit.app">Open the dashboard</a></p>
+    </div>
+  </article>
+</section>
+</main>
+<footer>
+  <div><b>Farzad Vaziri</b><br>Applied AI: four live projects.</div>
+  <div>
+    <p><b>Data.</b> All public: ILO, ILOSTAT, World Bank WDI and OECD revenue statistics (CC BY 4.0), IMF, and published exposure indices; Reddit Mental Health Dataset (public domain); GEO-bench (non-commercial); GOV.UK guidance (Open Government Licence v3.0). Open AI models only, run offline; no paid AI service at run time.</p>
+    <p><b>Please note.</b> Live apps may take up to 30 seconds to wake on first visit. Independent portfolio work; not affiliated with any of the organisations whose data or guidance is used.</p>
+  </div>
+</footer>
+</div>
+</body>
+</html>
